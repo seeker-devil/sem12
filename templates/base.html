@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Mi Proyecto Flask{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="{{ url_for('index') }}">Inicio</a>
+        <a href="{{ url_for('contactos') }}">Contactos</a>
+        <a href="{{ url_for('productos') }}">Productos</a>
+        <a href="{{ url_for('nuevo_producto') }}">Nuevo Producto</a>
+        <a href="{{ url_for('ver_datos') }}">Ver Datos</a>
+    </nav>
+    <hr>
+    {% block content %}{% endblock %}
+</body>
+</html>

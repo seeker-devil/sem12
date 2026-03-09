@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Datos almacenados{% endblock %}
+
+{% block content %}
+<h1>Datos almacenados</h1>
+
+<h2>Datos TXT</h2>
+{% if datos_txt %}
+    <ul>
+        {% for linea in datos_txt %}
+            <li>{{ linea }}</li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No hay datos en TXT.</p>
+{% endif %}
+
+<h2>Datos JSON</h2>
+{% if datos_json %}
+    <ul>
+        {% for item in datos_json %}
+            <li>{{ item.nombre }} - {{ item.precio }} - {{ item.cantidad }}</li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No hay datos en JSON.</p>
+{% endif %}
+
+<h2>Datos CSV</h2>
+{% if datos_csv %}
+    <ul>
+        {% for item in datos_csv %}
+            <li>{{ item.nombre }} - {{ item.precio }} - {{ item.cantidad }}</li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No hay datos en CSV.</p>
+{% endif %}
+
+<h2>Datos SQLite</h2>
+{% if datos_db %}
+    <ul>
+        {% for item in datos_db %}
+            <li>{{ item.id }} - {{ item.nombre }} - {{ item.precio }} - {{ item.cantidad }}</li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No hay datos en SQLite.</p>
+{% endif %}
+{% endblock %}
